@@ -1,0 +1,96 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Test / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Type checker / linters
+.mypy_cache/
+.pyre/
+.ruff_cache/
+.pytype/
+
+# Logs
+*.log
+logs/
+
+# Local secrets / env files
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal
+
+# Vectorstore / RAG persistence (common local artifacts)
+chroma*/
+.chromadb/
+faiss*/
+*.faiss
+qdrant_storage/
+weaviate-data/
+milvus*/
+index*/
+indexes/
+storage/
+persist*/
+
+# Model/tokenizer caches (common)
+.cache/
+.huggingface/
+transformers-cache/
+
+# LangChain/LangSmith local artifacts
+.langchain/
+langsmith.db
+
+# Data artifacts that are usually generated (keep your curated data like data/policy.txt tracked)
+*.parquet
+*.arrow
+*.feather
+*.pkl
+*.pickle
+*.joblib
+*.npz
+*.npy
+*.pt
+*.pth
+*.onnx
+
+# Optional: local outputs
+out/
+outputs/
