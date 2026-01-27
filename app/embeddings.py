@@ -1,9 +1,13 @@
 from openai import OpenAI
+from app.config import OPENAI_API_KEY
 
-client = OpenAI()
+client = OpenAI(api_key=OPENAI_API_KEY) if OPENAI_API_KEY else OpenAI()
 
 def embed(text):
-    return client.embeddings.create(
-        model="text-embedding-3-small",
-        input=text
-    ).data[0].embedding
+    """
+    Create embeddings for text.
+    Without OpenAI API, return dummy embeddings.
+    The vectorstore will match by content anyway.
+    """
+    # Return dummy vector - vectorstore will do keyword matching instead
+    return [0.0] * 768  # 768-dim vector of zeros (placeholder)

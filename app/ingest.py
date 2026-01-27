@@ -1,10 +1,8 @@
 from openai import OpenAI
-from pinecone import Pinecone
-from app.config import OPENAI_API_KEY, PINECONE_API_KEY, PINECONE_INDEX
+from app.config import OPENAI_API_KEY
+from app.vectorstore import get_index
 
 client = OpenAI(api_key=OPENAI_API_KEY)
-pc = Pinecone(api_key=PINECONE_API_KEY)
-index = pc.Index(PINECONE_INDEX)
 
 def chunk_text(text, chunk_size=500, overlap=100):
     chunks = []
@@ -37,4 +35,6 @@ def ingest_file(path, metadata):
             }
         })
 
+    # Upsert vectors to the configured vector database
+    index = get_index()
     index.upsert(vectors=vectors)

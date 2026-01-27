@@ -37,9 +37,6 @@ openai==2.11.0
 orjson==3.11.5
 ormsgpack==1.12.1
 packaging>=24.2,<25.0
-pinecone==7.3.0
-pinecone-plugin-assistant==1.8.0
-pinecone-plugin-interface==0.0.7
 propcache==0.4.1
 pydantic==2.12.5
 pydantic-settings==2.12.0

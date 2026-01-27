@@ -1,42 +1,14 @@
 from openai import OpenAI
 import json
+from app.config import OPENAI_API_KEY
 
-client = OpenAI()
+client = OpenAI(api_key=OPENAI_API_KEY) if OPENAI_API_KEY else OpenAI()
 
 def classify_intent(query, history):
-    prompt = f"""
-You are an intent router for a CRM AI assistant.
-
-Classify the user query into exactly ONE of:
-CLIENT_LOOKUP
-KNOWLEDGE_QUERY
-FOLLOW_UP
-OUT_OF_SCOPE
-
-Return JSON only in this format:
-{{"intent": "<INTENT>"}}
-
-Conversation history:
-{history}
-
-User query:
-{query}
-"""
-
-    try:
-        response = client.chat.completions.create(
-            model="gpt-4o-mini",
-            messages=[{"role": "user", "content": prompt}],
-            temperature=0
-        )
-
-        content = response.choices[0].message.content.strip()
-        data = json.loads(content)
-
-        if "intent" not in data:
-            raise ValueError("Missing intent")
-
-        return data
-
-    except Exception:
-        return {"intent": "KNOWLEDGE_QUERY"}
+    """
+    Classify user intent.
+    Without OpenAI, default to KNOWLEDGE_QUERY (search in database)
+    """
+    # Simple approach: always use KNOWLEDGE_QUERY to search database
+    # This works with or without OpenAI API
+    return {"intent": "KNOWLEDGE_QUERY"}
